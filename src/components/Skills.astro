@@ -1,0 +1,70 @@
+---
+import { aiTooling, skillGroups } from '../data/site';
+---
+
+<section id="skills" class="py-12 sm:py-16 border-b p-border">
+  <div class="space-y-8">
+    <div class="flex items-baseline justify-between">
+      <h2 class="text-xl font-bold tracking-tight p-text">Technical Skills</h2>
+      <span class="font-mono text-xs p-text-muted no-print">Core Competencies</span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      {skillGroups.map((group) => (
+        <div class="space-y-2.5 print-avoid-break">
+          <h3 class="text-xs font-mono uppercase tracking-wider p-text-muted">{group.title}</h3>
+          <div class="flex flex-wrap gap-2">
+            {group.items.map((item) => (
+              <span class="text-sm px-2.5 py-1 rounded-md p-pill font-medium">{item}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="p-5 sm:p-6 rounded-lg border p-surface space-y-5 print-avoid-break">
+      <div class="pb-4 border-b p-border space-y-1">
+        <h3 class="text-base font-semibold p-text">{aiTooling.heading}</h3>
+        <p class="text-xs sm:text-sm p-text-sec">{aiTooling.subtitle}</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="sm:col-span-2 pb-5 border-b p-border space-y-2.5">
+          <h4 class="text-xs font-mono uppercase tracking-wider p-accent">{aiTooling.coding.title}</h4>
+          <div class="flex flex-wrap gap-2">
+            {aiTooling.coding.items.map((item) => (
+              <span class="text-sm px-2.5 py-1 rounded-md p-pill font-medium">{item}</span>
+            ))}
+          </div>
+        </div>
+
+        {aiTooling.categories.map((category) => (
+          <div class="space-y-2.5">
+            <h4 class="text-xs font-mono uppercase tracking-wider p-text-muted">{category.title}</h4>
+            <div class="flex flex-wrap gap-2">
+              {category.items.map((item) => (
+                <span class="text-sm px-2.5 py-1 rounded-md p-pill font-medium">{item}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-mono uppercase tracking-wider p-text-muted">{aiTooling.mediaGeneration.title}</h4>
+          <div class="space-y-2.5">
+            {aiTooling.mediaGeneration.groups.map((subGroup) => (
+              <div class="space-y-1.5">
+                <p class="font-mono text-xs p-text-muted">{subGroup.label}</p>
+                <div class="flex flex-wrap gap-2">
+                  {subGroup.items.map((item) => (
+                    <span class="text-sm px-2.5 py-1 rounded-md p-pill font-medium">{item}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

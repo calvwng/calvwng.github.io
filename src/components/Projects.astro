@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+
+const projectEntries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="projects" class="py-12 sm:py-16 border-b p-border">
+  <div class="space-y-8">
+    <div class="flex items-baseline justify-between">
+      <h2 class="text-xl font-bold tracking-tight p-text">Featured Projects</h2>
+      <span class="font-mono text-xs p-text-muted no-print">Selected Work</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {projectEntries.map((entry) => {
+        const { title, subtitle, summary, featured, technologies, liveUrl, liveLabel, githubUrl } = entry.data;
+        return (
+          <article
+            class:list={[
+              featured ? 'md:col-span-2' : '',
+              'p-5 rounded-lg border p-surface flex flex-col justify-between gap-4 print-avoid-break',
+            ]}
+          >
+            <div class="space-y-2.5">
+              <div>
+                <h3 class="text-base font-semibold p-text">{title}</h3>
+                <p class="text-xs font-mono p-text-muted mt-0.5">{subtitle}</p>
+              </div>
+              <p class:list={[featured ? 'max-w-3xl' : '', 'text-sm p-text-sec leading-relaxed']}>
+                {summary}
+              </p>
+              {(liveUrl || githubUrl) && (
+                <div class="flex flex-wrap gap-4 pt-0.5 no-print">
+                  {liveUrl && (
+                    <a
+                      href={liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 text-xs font-medium p-accent hover:underline"
+                    >
+                      <span>{liveLabel ?? 'View Live'}</span>
+                      <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17 17 7" />
+                        <path d="M7 7h10v10" />
+                      </svg>
+                    </a>
+                  )}
+                  {githubUrl && (
+                    <a
+                      href={githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 text-xs font-medium p-accent hover:underline"
+                    >
+                      <span>Source Code</span>
+                      <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17 17 7" />
+                        <path d="M7 7h10v10" />
+                      </svg>
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 pt-2">
+              {technologies.map((tech) => (
+                <span class="font-mono text-xs px-2 py-0.5 rounded p-pill">{tech}</span>
+              ))}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+---
+import { siteMeta } from '../data/site';
+---
+
+<footer class="py-8 border-t p-border text-xs p-text-muted no-print">
+  <div class="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p>&copy; 2026 {siteMeta.name}. All rights reserved.</p>
+    <p class="font-mono">
+      Built with Astro · Press <kbd class="px-1 py-0.5 rounded border p-border">T</kbd> for theme
+    </p>
+  </div>
+</footer>
+
+<a
+  href="#top"
+  id="back-to-top"
+  aria-label="Back to home/hero (H)"
+  title="Back to home/hero (H)"
+  class="fixed bottom-6 right-6 z-40 px-3 py-2 rounded-lg border p-surface shadow-md p-text-sec hover:text-[var(--p-text)] hover:border-[var(--p-border-strong)] transition-all duration-200 flex items-center gap-1.5 opacity-0 pointer-events-none translate-y-2 no-print cursor-pointer"
+>
+  <svg
+    class="w-4 h-4"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="m18 15-6-6-6 6" />
+  </svg>
+  <kbd class="inline-block text-xs font-mono px-1.5 py-0.5 rounded border p-border p-text-muted leading-none">H</kbd>
+</a>

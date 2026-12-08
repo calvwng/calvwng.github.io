@@ -1,0 +1,61 @@
+---
+import { about, contact, siteMeta } from '../data/site';
+---
+
+<section id="about" class="py-12 sm:py-16 border-b p-border no-print">
+  <div class="space-y-8">
+    <div class="flex items-baseline justify-between">
+      <h2 class="text-xl font-bold tracking-tight p-text">About Me</h2>
+      <span class="font-mono text-xs p-text-muted">Working Style &amp; Philosophy</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {about.map((card) => (
+        <div class="p-5 sm:p-6 rounded-lg border p-surface space-y-3">
+          <h3 class="text-base font-semibold p-text">{card.title}</h3>
+          <ul class="space-y-2.5 text-sm p-text-sec list-disc pl-4">
+            {card.bullets.map((bullet) => (
+              <li class="leading-relaxed">{bullet}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="py-12 sm:py-16 no-print">
+  <div class="p-6 sm:p-8 rounded-lg border p-surface flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+    <div class="space-y-1.5">
+      <h2 class="text-lg font-bold tracking-tight p-text">{contact.heading}</h2>
+      <p class="text-sm p-text-sec max-w-xl">{contact.body}</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 shrink-0">
+      <a
+        href={siteMeta.social.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium p-muted-bg border p-border hover:border-[var(--p-border-strong)] transition-colors"
+      >
+        <span>LinkedIn</span>
+        <svg class="w-3.5 h-3.5 p-text-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7" />
+          <path d="M7 7h10v10" />
+        </svg>
+      </a>
+      <a
+        href={siteMeta.social.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium p-muted-bg border p-border hover:border-[var(--p-border-strong)] transition-colors"
+      >
+        <span>GitHub</span>
+        <svg class="w-3.5 h-3.5 p-text-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7" />
+          <path d="M7 7h10v10" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

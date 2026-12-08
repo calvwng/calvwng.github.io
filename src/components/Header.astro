@@ -1,0 +1,39 @@
+---
+import { navItems, siteMeta } from '../data/site';
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 border-b p-border backdrop-blur-md bg-[var(--p-bg)]/90 shadow-2xs no-print">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <a href="#top" class="font-semibold tracking-tight text-sm sm:text-base p-text hover:opacity-80 transition-opacity shrink-0">
+      {siteMeta.name}
+    </a>
+
+    <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto">
+      <nav aria-label="Primary Navigation" class="flex items-center gap-0.5 sm:gap-1">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            data-nav-link={item.href}
+            class="px-2 sm:px-3 py-1.5 rounded-md text-xs sm:text-sm p-text-sec hover:text-[var(--p-text)] hover:bg-[var(--p-muted)] transition-colors flex items-center gap-1.5 whitespace-nowrap"
+          >
+            <span>{item.label}</span>
+            <kbd class="inline-block text-xs font-mono px-1.5 py-0.5 rounded border p-border p-text-muted" title={item.title}>
+              {item.shortcut}
+            </kbd>
+          </a>
+        ))}
+      </nav>
+
+      <button
+        id="theme-toggle"
+        type="button"
+        title="Toggle light/dark theme (T)"
+        class="px-2.5 py-1.5 rounded-md text-xs font-mono border p-border p-text-sec hover:text-[var(--p-text)] hover:bg-[var(--p-muted)] transition-colors cursor-pointer flex items-center gap-1.5 shrink-0"
+      >
+        <span id="theme-label">Dark</span>
+        <kbd class="text-xs px-1 rounded border p-border p-text-muted">T</kbd>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="h-14 sm:h-16 no-print" aria-hidden="true"></div>

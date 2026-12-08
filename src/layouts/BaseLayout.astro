@@ -1,0 +1,192 @@
+---
+import '../styles/global.css';
+import { siteMeta } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = siteMeta.title, description = siteMeta.description } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, siteMeta.url).toString();
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: siteMeta.name,
+  jobTitle: siteMeta.jobTitle,
+  url: siteMeta.url,
+  sameAs: [siteMeta.social.linkedin, siteMeta.social.github],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'San Francisco Bay Area',
+    addressRegion: 'CA',
+    addressCountry: 'US',
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'California Polytechnic State University, San Luis Obispo',
+  },
+};
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.ico" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(personJsonLd)} />
+
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          const theme = stored === 'light' || stored === 'dark' ? stored : preferred;
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="p-bg antialiased transition-colors duration-200">
+    <slot />
+
+    <script>
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(theme: 'light' | 'dark', persist: boolean) {
+        root.setAttribute('data-theme', theme);
+        if (themeLabel) {
+          themeLabel.textContent = theme === 'dark' ? 'Dark' : 'Light';
+        }
+        if (persist) {
+          try {
+            localStorage.setItem('theme', theme);
+          } catch {
+            // Ignore storage access errors
+          }
+        }
+      }
+
+      const initialTheme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      applyTheme(initialTheme, false);
+
+      function toggleTheme() {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next, true);
+      }
+
+      toggleBtn?.addEventListener('click', toggleTheme);
+
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      mediaQuery.addEventListener('change', (e) => {
+        try {
+          if (!localStorage.getItem('theme')) {
+            applyTheme(e.matches ? 'dark' : 'light', false);
+          }
+        } catch {
+          // Ignore storage access errors
+        }
+      });
+
+      document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+
+      const keyMap: Record<string, string> = {
+        h: '#top',
+        e: '#experience',
+        p: '#projects',
+        s: '#skills',
+        a: '#about',
+        c: '#contact',
+        i: '#top',
+      };
+
+      window.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const target = e.target as HTMLElement | null;
+        if (
+          target &&
+          (target.tagName === 'INPUT' ||
+            target.tagName === 'TEXTAREA' ||
+            target.tagName === 'SELECT' ||
+            target.isContentEditable)
+        ) {
+          return;
+        }
+
+        const k = e.key.toLowerCase();
+        if (k === 't') {
+          e.preventDefault();
+          toggleTheme();
+        } else if (keyMap[k]) {
+          const el = document.querySelector(keyMap[k]);
+          if (el) {
+            e.preventDefault();
+            el.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+
+      const backToTopBtn = document.getElementById('back-to-top');
+      function updateBackToTop() {
+        if (window.scrollY > 250) {
+          backToTopBtn?.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+          backToTopBtn?.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+        } else {
+          backToTopBtn?.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+          backToTopBtn?.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+        }
+      }
+
+      window.addEventListener('scroll', updateBackToTop, { passive: true });
+      updateBackToTop();
+
+      backToTopBtn?.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelector('#top')?.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      const navLinks = document.querySelectorAll('[data-nav-link]');
+      const sections = Array.from(navLinks)
+        .map((link) => document.querySelector(link.getAttribute('data-nav-link') || ''))
+        .filter((el): el is Element => el !== null);
+
+      if (sections.length > 0 && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const activeHref = '#' + entry.target.id;
+                navLinks.forEach((link) => {
+                  const isMatch = link.getAttribute('data-nav-link') === activeHref;
+                  link.classList.toggle('bg-[var(--p-muted)]', isMatch);
+                  link.classList.toggle('text-[var(--p-text)]', isMatch);
+                  link.classList.toggle('font-medium', isMatch);
+                });
+              }
+            });
+          },
+          { rootMargin: '-20% 0px -65% 0px' }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+    </script>
+  </body>
+</html>
